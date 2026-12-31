@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنجره بازار | همه بازار، یک پنجره</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:#222;font-family:Tahoma,Arial,sans-serif}
+header{background:#087d50;color:white;padding:22px 16px 26px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:bold}
+.slogan{font-size:13px;margin-top:9px;color:#e2f5e9}
+.city{margin-top:20px;background:#fff;color:#176b49;border:0;border-radius:10px;padding:11px 14px;font-size:14px}
+main{max-width:650px;margin:auto;padding:18px 14px 90px}
+.search{display:flex;background:white;border:1px solid #ddd;border-radius:12px;overflow:hidden;margin-bottom:20px}
+.search input{width:100%;border:0;padding:15px;font-size:14px;outline:none}
+.search button{border:0;background:#f0a72e;padding:0 18px;font-size:19px}
+h2{font-size:18px;margin:22px 0 14px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:white;border:1px solid #e5e9e5;border-radius:13px;padding:17px 5px;text-align:center;cursor:pointer;font-size:13px}
+.cat span{display:block;font-size:26px;margin-bottom:9px}
+.cat:active,.cat:hover{border-color:#07814f;background:#effaf3}
+.notice{background:#e8f5ec;border-radius:12px;padding:15px;margin-top:22px;color:#176b49;font-size:13px;line-height:2}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ad{background:white;border:1px solid #e5e9e5;border-radius:12px;padding:14px;font-size:13px;line-height:2}
+.ad .emoji{font-size:30px}
+.ad small{color:#777}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:13px 5px;color:#087d50;font-size:12px}
+.bottom div{text-align:center}
+.empty{color:#777;font-size:13px;line-height:2}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🟩 پنجره بازار</div>
+ <div class="slogan">همه بازار، یک پنجره</div>
+ <select class="city" id="city">
+  <option>📍 بیرجند</option>
+  <option>تهران</option><option>مشهد</option>
+  <option>اصفهان</option><option>شیراز</option>
+  <option>تبریز</option><option>سایر شهرها</option>
+ </select>
+</header>
+<main>
+ <div class="search">
+  <input id="search" placeholder="دنبال چه چیزی می‌گردی؟">
+  <button onclick="searchAds()">⌕</button>
+ </div>
+ <h2>دسته‌بندی آگهی‌ها</h2>
+ <div class="categories">
+  <div class="cat" onclick="filterAds('خودرو')"><span>🚗</span>خودرو</div>
+  <div class="cat" onclick="filterAds('املاک')"><span>🏠</span>املاک</div>
+  <div class="cat" onclick="filterAds('موبایل')"><span>📱</span>موبایل و دیجیتال</div>
+  <div class="cat" onclick="filterAds('خانه')"><span>🛋️</span>لوازم خانه</div>
+  <div class="cat" onclick="filterAds('استخدام')"><span>💼</span>استخدام</div>
+  <div class="cat" onclick="filterAds('خدمات')"><span>🛠️</span>خدمات فنی و ساختمانی</div>
+  <div class="cat" onclick="filterAds('موتور')"><span>🏍️</span>موتورسیکلت</div>
+  <div class="cat" onclick="filterAds('کالا')"><span>📦</span>کالای عمومی</div>
+  <div class="cat" onclick="filterAds('کسب')"><span>🏪</span>کسب‌وکارها</div>
+ </div>
+ <div class="notice">
+  <strong>به پنجره بازار خوش آمدی!</strong><br>
+  بازار خرید و فروش و خدمات در سراسر ایران؛ همه بازار، یک پنجره.
+ </div>
+ <h2>آگهی‌های تازه</h2>
+ <div class="ads" id="ads">
+  <div class="ad" data-category="خدمات"><div class="emoji">🧱</div><strong>خدمات سنگ‌کاری و کاشی‌کاری</strong><br><small>بیرجند · نمونه نمایشی</small></div>
+  <div class="ad" data-category="خودرو"><div class="emoji">🚙</div><strong>خرید و فروش خودرو</strong><br><small>بیرجند · نمونه نمایشی</small></div>
+  <div class="ad" data-category="املاک"><div class="emoji">🏡</div><strong>ملک و آپارتمان</strong><br><small>مشهد · نمونه نمایشی</small></div>
+  <div class="ad" data-category="موبایل"><div class="emoji">📱</div><strong>گوشی و لوازم دیجیتال</strong><br><small>تهران · نمونه نمایشی</small></div>
+ </div>
+ <p class="empty" id="message">این آگهی‌ها فقط نمونه هستند؛ هنوز آگهی واقعی ثبت نشده است.</p>
+</main>
+<nav class="bottom">
+ <div>🏠<br>خانه</div>
+ <div onclick="alert('بخش ثبت آگهی در نسخه بعدی ساخته می‌شود')">➕<br>ثبت آگهی</div>
+ <div onclick="alert('بخش علاقه‌مندی‌ها در نسخه بعدی ساخته می‌شود')">♡<br>علاقه‌مندی</div>
+ <div onclick="alert('بخش حساب کاربری در نسخه بعدی ساخته می‌شود')">👤<br>حساب من</div>
+</nav>
+<script>
+function searchAds(){
+ const q=document.getElementById('search').value.trim();
+ const cards=document.querySelectorAll('.ad');
+ let count=0;
+ cards.forEach(card=>{
+  const show=card.innerText.includes(q);
+  card.style.display=show?'block':'none';
+  if(show)count++;
+ });
+ document.getElementById('message').innerText=
+ q?(count?'نتایج نمونه برای جست‌وجوی شما':'موردی در نمونه‌ها پیدا نشد'):'آگهی‌های نمونه';
+}
+function filterAds(category){
+ document.getElementById('search').value=category;
+ const cards=document.querySelectorAll('.ad');
+ let count=0;
+ cards.forEach(card=>{
+  const show=card.dataset.category===category;
+  card.style.display=show?'block':'none';
+  if(show)count++;
+ });
+ document.getElementById('message').innerText=
+ count?'آگهی‌های نمونه این دسته':'فعلاً آگهی نمونه‌ای در این دسته نداریم';
+}
+</script>
+</body>
+</html>
